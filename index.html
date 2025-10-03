@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ring - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(128, 128, 128, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #808080;
+            text-shadow: 
+                0 0 10px #808080,
+                0 0 20px #808080,
+                0 0 30px #808080,
+                0 0 40px #C0C0C0,
+                2px 2px 0px #000000;
+            margin-bottom: 10px;
+            animation: ringGlow 4s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes ringGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #808080,
+                    0 0 20px #808080,
+                    0 0 30px #808080,
+                    0 0 40px #C0C0C0,
+                    2px 2px 0px #000000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #808080,
+                    0 0 30px #808080,
+                    0 0 40px #808080,
+                    0 0 50px #C0C0C0,
+                    0 0 60px #000000,
+                    4px 4px 0px #333333;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #C0C0C0;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cursed-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .samara-icon {
+            font-size: 7rem;
+            animation: samaraEmerge 12s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(128, 128, 128, 0.7));
+        }
+
+        .tv-icon {
+            font-size: 6rem;
+            animation: tvStatic 5s ease-in-out infinite;
+            color: #696969;
+        }
+
+        .well-icon {
+            font-size: 5rem;
+            animation: wellDepth 8s ease-in-out infinite;
+            color: #2F2F2F;
+        }
+
+        .well-icon:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .well-icon:nth-child(4) {
+            animation-delay: 4s;
+        }
+
+        @keyframes samaraEmerge {
+            0%, 100% { 
+                transform: scale(1) translateY(0);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: scale(1.1) translateY(-10px);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.05) translateY(-5px);
+                opacity: 0.95;
+            }
+            75% { 
+                transform: scale(1.15) translateY(-15px);
+                opacity: 1;
+                filter: drop-shadow(0 0 35px rgba(0, 0, 0, 0.8));
+            }
+        }
+
+        @keyframes tvStatic {
+            0%, 100% {
+                color: #696969;
+                filter: drop-shadow(0 0 10px #696969);
+            }
+            25% {
+                color: #C0C0C0;
+                filter: drop-shadow(0 0 20px #C0C0C0);
+            }
+            50% {
+                color: #FFFFFF;
+                filter: drop-shadow(0 0 25px #FFFFFF);
+            }
+            75% {
+                color: #808080;
+                filter: drop-shadow(0 0 15px #808080);
+            }
+        }
+
+        @keyframes wellDepth {
+            0%, 100% {
+                color: #2F2F2F;
+                transform: scale(1);
+            }
+            50% {
+                color: #000000;
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px #000000);
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #808080;
+            margin-top: 15px;
+            animation: curseWhisper 7s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes curseWhisper {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: #000000;
+                text-shadow: 0 0 15px #000000;
+            }
+        }
+
+        @keyframes sevenDaysPulse {
+            0%, 100% {
+                border-color: #808080;
+                box-shadow: 0 0 15px rgba(128, 128, 128, 0.3);
+            }
+            50% {
+                border-color: #000000;
+                box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #808080;
+            box-shadow: 
+                0 10px 30px rgba(128, 128, 128, 0.3),
+                0 0 20px rgba(128, 128, 128, 0.2);
+        }
+
+        .info-card h3 {
+            color: #808080;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(128, 128, 128, 0.1);
+            border: 2px solid #808080;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #808080;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .verbinski-note {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .verbinski-note h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .verbinski-note p {
+            color: #ccc;
+        }
+
+        .remake-note {
+            background: rgba(75, 0, 130, 0.2);
+            border: 2px solid #4B0082;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .remake-note h4 {
+            color: #9370DB;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .remake-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #808080;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #808080;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .cursed-scene {
+                flex-wrap: wrap;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .samara-icon {
+                font-size: 5.5rem;
+            }
+
+            .tv-icon {
+                font-size: 4.5rem;
+            }
+
+            .well-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">THE RING</h1>
+            <p class="subtitle">El Aro (2002)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="cursed-scene">
+                <span class="well-icon">🕳️</span>
+                <span class="tv-icon">📺</span>
+                <span class="samara-icon">👧🏻</span>
+                <span class="well-icon">🕳️</span>
+            </div>
+            <div class="warning-text">"Before you die, you see the ring"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Rachel Keller es una periodista que investiga la misteriosa muerte de su sobrina Katie y tres de sus amigos, quienes murieron exactamente siete días después de ver un extraño video casero. Intrigada por las circunstancias sobrenaturales, Rachel encuentra y ve la cinta maldita, que contiene imágenes perturbadoras y aparentemente inconexas. Inmediatamente después de verlo, recibe una llamada telefónica que le informa que morirá en siete días. Ahora debe desentrañar el misterio detrás del video y encontrar una manera de romper la maldición antes de que se cumpla su destino fatal.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> Gore Verbinski</p>
+                <p><strong>Año:</strong> 2002</p>
+                <p><strong>Duración:</strong> 115 minutos</p>
+                <p><strong>Género:</strong> Terror sobrenatural/Thriller</p>
+                <p><strong>Clasificación:</strong> PG-13</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★☆</span>
+                    <span>7.1/10 IMDb</span>
+                </div>
+                <div class="verbinski-note">
+                    <h4>🎬 Gore Verbinski</h4>
+                    <p>Director que más tarde dirigiría la franquicia Pirates of the Caribbean, demostró su maestría en el terror psicológico</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Naomi Watts</strong> - Rachel Keller</li>
+                    <li><strong>Martin Henderson</strong> - Noah Clay</li>
+                    <li><strong>David Dorfman</strong> - Aidan Keller</li>
+                    <li><strong>Brian Cox</strong> - Richard Morgan</li>
+                    <li><strong>Jane Alexander</strong> - Anna Morgan</li>
+                    <li><strong>Lindsay Frost</strong> - Ruth Embry</li>
+                    <li><strong>Amber Tamblyn</strong> - Katie Embry</li>
+                    <li><strong>Daveigh Chase</strong> - Samara Morgan</li>
+                </ul>
+                <div class="remake-note">
+                    <h4>🇯🇵 Remake de Ringu</h4>
+                    <p>Adaptación estadounidense de la película japonesa "Ringu" (1998) dirigida por Hideo Nakata</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 Revolución del J-Horror en Occidente</h3>
+                <p>
+                    "The Ring" introdujo exitosamente el estilo del J-Horror (terror japonés) al público occidental, estableciendo un nuevo paradigma en el cine de terror estadounidense. Gore Verbinski adaptó magistralmente los elementos sobrenaturales y psicológicos de "Ringu", creando una atmósfera de terror constante basada en la tensión psicológica más que en sustos momentáneos. La película redefinió cómo las audiencias occidentales percibían el terror sobrenatural.
+                </p>
+                <p>
+                    <strong>Legado cultural:</strong> Samara se convirtió en un ícono del terror moderno, y la película inspiró una oleada de remakes de películas de terror asiáticas. La secuela "The Ring Two" (2005) continuó la historia, y la franquicia se expandió con "Rings" (2017).
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • Naomi Watts había sido rechazada para múltiples papeles antes de conseguir este rol estrella<br>
+                • El video maldito fue diseñado por el artista japonés Koji Suzuki, autor de la novela original<br>
+                • Daveigh Chase (Samara) también prestó su voz a Lilo en "Lilo & Stitch"<br>
+                • La famosa escena del pozo fue filmada en un set construido especialmente en un tanque de agua<br>
+                • Gore Verbinski estudió extensamente el cine de terror japonés para capturar su esencia<br>
+                • La película fue un éxito masivo, recaudando $249 millones con un presupuesto de $48 millones<br>
+                • Muchas escenas se filmaron en Washington State para crear la atmósfera lluviosa y sombría<br>
+                • La secuencia del video maldito tomó meses de planificación y múltiples técnicas de filmación
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>No veas videos extraños... podrías no vivir para lamentarlo 📺👧🏻</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'ringGlow 4s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#808080';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const samaraIcon = document.querySelector('.samara-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    samaraIcon.style.transform = 'scale(1.4) translateY(-20px)';
+                    samaraIcon.style.filter = 'drop-shadow(0 0 40px rgba(0, 0, 0, 1))';
+                    setTimeout(() => {
+                        samaraIcon.style.transform = 'scale(1) translateY(0)';
+                        samaraIcon.style.filter = 'drop-shadow(0 0 25px rgba(128, 128, 128, 0.7))';
+                    }, 1000);
+                }
+            }, 7000);
+
+            const tvIcon = document.querySelector('.tv-icon');
+            setInterval(() => {
+                if (Math.random() > 0.85) {
+                    tvIcon.style.color = '#FFFFFF';
+                    tvIcon.style.filter = 'drop-shadow(0 0 30px #FFFFFF)';
+                    tvIcon.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        tvIcon.style.color = '#696969';
+                        tvIcon.style.filter = 'drop-shadow(0 0 10px #696969)';
+                        tvIcon.style.transform = 'scale(1)';
+                    }, 800);
+                }
+            }, 3000);
+
+            const wells = document.querySelectorAll('.well-icon');
+            wells.forEach((well, index) => {
+                setInterval(() => {
+                    if (Math.random() > 0.9) {
+                        well.style.color = '#000000';
+                        well.style.transform = 'scale(1.3)';
+                        well.style.filter = 'drop-shadow(0 0 25px #000000)';
+                        setTimeout(() => {
+                            well.style.color = '#2F2F2F';
+                            well.style.transform = 'scale(1)';
+                            well.style.filter = 'none';
+                        }, 1200);
+                    }
+                }, 5000 + (index * 2500));
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.filter = 'contrast(2) brightness(0.5)';
+                    setTimeout(() => {
+                        body.style.filter = 'none';
+                    }, 100);
+                    setTimeout(() => {
+                        body.style.filter = 'contrast(2) brightness(0.5)';
+                        setTimeout(() => {
+                            body.style.filter = 'none';
+                        }, 100);
+                    }, 200);
+                }
+            }, 8000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.fontSize = '1.4rem';
+                    warningText.style.color = '#000000';
+                    warningText.style.textShadow = '0 0 20px #000000';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.2rem';
+                        warningText.style.color = '#808080';
+                        warningText.style.textShadow = 'none';
+                    }, 700);
+                }
+            }, 6000);
+
+            samaraIcon.addEventListener('mouseenter', () => {
+                wells.forEach(well => {
+                    well.style.transform = 'scale(1.2)';
+                    well.style.color = '#000000';
+                    well.style.filter = 'drop-shadow(0 0 20px #000000)';
+                });
+                tvIcon.style.color = '#FFFFFF';
+                tvIcon.style.filter = 'drop-shadow(0 0 25px #FFFFFF)';
+                document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #0a0a0a 100%)';
+            });
+
+            samaraIcon.addEventListener('mouseleave', () => {
+                wells.forEach(well => {
+                    well.style.transform = 'scale(1)';
+                    well.style.color = '#2F2F2F';
+                    well.style.filter = 'none';
+                });
+                tvIcon.style.color = '#696969';
+                tvIcon.style.filter = 'drop-shadow(0 0 10px #696969)';
+                document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.95) {
+                    tvIcon.style.animation = 'tvStatic 0.5s ease-in-out infinite';
+                    tvIcon.style.color = '#FFFFFF';
+                    
+                    setTimeout(() => {
+                        tvIcon.style.animation = 'tvStatic 5s ease-in-out infinite';
+                        tvIcon.style.color = '#696969';
+                    }, 2000);
+                }
+            }, 12000);
+
+            setInterval(() => {
+                if (Math.random() > 0.96) {
+                    samaraIcon.style.opacity = '0';
+                    wells.forEach(well => {
+                        well.style.color = '#000000';
+                        well.style.transform = 'scale(1.5)';
+                    });
+                    
+                    setTimeout(() => {
+                        samaraIcon.style.opacity = '1';
+                        samaraIcon.style.transform = 'scale(1.3) translateY(-25px)';
+                        samaraIcon.style.filter = 'drop-shadow(0 0 50px rgba(0, 0, 0, 1))';
+                        
+                        setTimeout(() => {
+                            samaraIcon.style.transform = 'scale(1) translateY(0)';
+                            samaraIcon.style.filter = 'drop-shadow(0 0 25px rgba(128, 128, 128, 0.7))';
+                            wells.forEach(well => {
+                                well.style.color = '#2F2F2F';
+                                well.style.transform = 'scale(1)';
+                            });
+                        }, 1500);
+                    }, 500);
+                }
+            }, 15000);
+
+            let dayCounter = 7;
+            setInterval(() => {
+                if (Math.random() > 0.98) {
+                    const sevenDaysText = sevenDaysBox.querySelector('p');
+                    dayCounter = Math.max(1, dayCounter - 1);
+                    sevenDaysText.textContent = `${dayCounter} días después de ver el video, morirás`;
+                    
+                    setTimeout(() => {
+                        sevenDaysText.textContent = 'Siete días después de ver el video, morirás';
+                        dayCounter = 7;
+                    }, 3000);
+                }
+            }, 20000);
+        });
+    </script>
+</body>
+</html>
